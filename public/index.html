@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management Application</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;
+        }
+
+        body{
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#4F46E5,#06B6D4);
+        }
+
+        .container{
+            width:420px;
+            background:#fff;
+            padding:40px;
+            border-radius:18px;
+            box-shadow:0 15px 35px rgba(0,0,0,.2);
+        }
+
+        h1{
+            text-align:center;
+            color:#1F2937;
+            margin-bottom:10px;
+        }
+
+        h2{
+            text-align:center;
+            color:#6B7280;
+            margin-bottom:30px;
+        }
+
+        label{
+            display:block;
+            margin-top:15px;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#374151;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #D1D5DB;
+            border-radius:8px;
+            font-size:16px;
+            transition:.3s;
+        }
+
+        input:focus{
+            border-color:#4F46E5;
+            outline:none;
+            box-shadow:0 0 8px rgba(79,70,229,.3);
+        }
+
+        .login-btn{
+            width:100%;
+            padding:14px;
+            margin-top:25px;
+            background:#4F46E5;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:17px;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .login-btn:hover{
+            background:#3730A3;
+        }
+
+        p{
+            text-align:center;
+            margin-top:25px;
+            color:#6B7280;
+        }
+
+        .register-btn{
+            display:block;
+            width:100%;
+            padding:14px;
+            margin-top:15px;
+            background:#10B981;
+            color:white;
+            text-decoration:none;
+            text-align:center;
+            border-radius:8px;
+            font-size:17px;
+            font-weight:bold;
+            transition:.3s;
+        }
+
+        .register-btn:hover{
+            background:#059669;
+        }
+
+        .footer{
+            text-align:center;
+            margin-top:25px;
+            color:#9CA3AF;
+            font-size:14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Task Management</h1>
+    <h2>Login</h2>
+
+    <form id="loginForm">
+
+        <label>Email Address</label>
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required>
+
+        <label>Password</label>
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter your password"
+            required>
+
+        <button type="submit" class="login-btn">
+            Login
+        </button>
+
+    </form>
+
+    <p>Don't have an account?</p>
+
+    <a href="register.html" class="register-btn">
+        Create New Account
+    </a>
+
+    <div class="footer">
+        © 2025 Task Management Application
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value.trim();
+
+if(email==="" || password==="")
+{
+alert("Please enter Email and Password.");
+return;
+}
+
+// Temporary frontend login.
+// Later this will be replaced with MongoDB authentication.
+
+window.location.href="dashboard.html";
+
+});
+
+</script>
+
+</body>
+</html>
